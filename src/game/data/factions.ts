@@ -1,0 +1,67 @@
+import { FactionDef, FactionId } from '../types';
+
+export const FACTIONS: Record<FactionId, FactionDef> = {
+  briar_pack: {
+    id: 'briar_pack',
+    name: 'The Briar Pack',
+    title: 'Corrupted Sylvan Horde',
+    color: '#7ac756',
+    bannerColor: '#3f6e34',
+    description: 'Thorn-bound goblins, timber wolves, moss giants, and wisps serving The Briar King across Whispering Woods and Starfall Glade.',
+    homeRegion: 'whispering_woods',
+    milestoneKills: 15,
+    milestoneBonus: '+10% Woodcutting & Hunter XP aura',
+  },
+  ironfang_raiders: {
+    id: 'ironfang_raiders',
+    name: 'Ironfang Clan',
+    title: 'Highcrag & Steppe Marauders',
+    color: '#d97a4a',
+    bannerColor: '#8c3f28',
+    description: 'Ruthless mercenaries and shielded raiders extorting ore caravans across Highcrag Mines and the Amber Steppes.',
+    homeRegion: 'amber_steppes',
+    milestoneKills: 15,
+    milestoneBonus: '+10% Mining & Smithing XP aura',
+  },
+  dusk_cult: {
+    id: 'dusk_cult',
+    name: 'The Dusk Covenant',
+    title: 'Undead & Tomb Guardians',
+    color: '#b285f5',
+    bannerColor: '#4a316e',
+    description: 'Barrow skeletons, wraiths, swamp hydras, and golden tomb mummies sworn to Baron Vaelkor and Pharaoh Khepri.',
+    homeRegion: 'sunken_fen',
+    milestoneKills: 20,
+    milestoneBonus: '+10% Magic & Runecrafting XP aura',
+  },
+  frost_tide: {
+    id: 'frost_tide',
+    name: 'Frostborn Court',
+    title: 'Glacier Sentinels',
+    color: '#7ad8f5',
+    bannerColor: '#2d6285',
+    description: 'Rime-forged giants, frost wolves, and icy golems guarding Frostpeak and the Sanctum of Cryovax.',
+    homeRegion: 'frostpeak',
+    milestoneKills: 15,
+    milestoneBonus: '+10% Defence & Fishing XP aura',
+  },
+  ashborn_legion: {
+    id: 'ashborn_legion',
+    name: 'Ashborn Legion',
+    title: 'Volcanic Warhost',
+    color: '#ff7b3b',
+    bannerColor: '#7a251c',
+    description: 'Chitinous scorpions and horned demons forged in Cinderpeak magma under the command of Ignaroth the Ashborn.',
+    homeRegion: 'cinderpeak',
+    milestoneKills: 20,
+    milestoneBonus: '+10% Attack & Strength XP aura',
+  },
+};
+
+export const FACTION_ORDER: FactionId[] = [
+  'briar_pack',
+  'ironfang_raiders',
+  'dusk_cult',
+  'frost_tide',
+  'ashborn_legion',
+];

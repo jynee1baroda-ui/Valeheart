@@ -1,0 +1,6 @@
+{
+  "name": "Valeheart",
+  "description": "A deep, persistent single-player 3D fantasy RPG inspired by classic RuneScape with 23 interconnected skills, multi-region exploration, quests, bosses, crafting, banking, and offline multi-slot saves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

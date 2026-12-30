@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #120f0b;
+    color: #f3ead8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #d4a84f;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp custom scrollbars for RPG panels */
+.rpg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.rpg-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 11, 8, 0.72);
+}
+
+.rpg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(196, 156, 82, 0.42);
+  border-radius: 3px;
+}
+
+.rpg-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 184, 98, 0.72);
+}
+
+/* Rich gilded-walnut/slate RPG surfaces (NO backdrop-filter over WebGL!) */
+.rpg-panel {
+  background: linear-gradient(180deg, rgba(31, 24, 17, 0.96) 0%, rgba(17, 13, 9, 0.97) 100%);
+  border: 1px solid rgba(212, 172, 92, 0.44);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(14, 10, 6, 0.72),
+    inset 0 1px 0 rgba(255, 238, 196, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+}
+
+.rpg-panel-header {
+  background: linear-gradient(180deg, rgba(44, 34, 23, 0.98) 0%, rgba(25, 19, 13, 0.98) 100%);
+  border-bottom: 1px solid rgba(212, 172, 92, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.08);
+}
+
+.rpg-panel-inset {
+  background: rgba(11, 8, 6, 0.9);
+  border: 1px solid rgba(178, 142, 78, 0.25);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.62);
+}
+
+.rpg-slot {
+  background: radial-gradient(circle at 50% 30%, rgba(50, 39, 27, 0.94) 0%, rgba(19, 15, 10, 0.97) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.07), inset 0 -2px 5px rgba(0, 0, 0, 0.48);
+  transition: transform 90ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.rpg-slot:hover {
+  background: radial-gradient(circle at 50% 30%, rgba(72, 56, 38, 0.98) 0%, rgba(29, 22, 15, 0.98) 100%);
+  border-color: rgba(235, 196, 108, 0.62);
+}
+
+/* Rarity slot tints */
+.rarity-common {
+  border-color: rgba(196, 160, 88, 0.24);
+}
+
+.rarity-uncommon {
+  border-color: rgba(94, 208, 124, 0.62);
+  box-shadow: inset 0 0 13px rgba(94, 208, 124, 0.16);
+}
+
+.rarity-rare {
+  border-color: rgba(92, 164, 240, 0.68);
+  box-shadow: inset 0 0 13px rgba(92, 164, 240, 0.16);
+}
+
+.rarity-epic {
+  border-color: rgba(182, 112, 242, 0.78);
+  box-shadow: inset 0 0 14px rgba(182, 112, 242, 0.19);
+}
+
+.rarity-relic {
+  border-color: rgba(247, 190, 74, 0.92);
+  box-shadow: inset 0 0 16px rgba(247, 190, 74, 0.24), 0 0 6px rgba(247, 190, 74, 0.2);
+}
+
+.rpg-btn {
+  background: linear-gradient(180deg, rgba(60, 47, 31, 0.96) 0%, rgba(38, 30, 20, 0.96) 100%);
+  border: 1px solid rgba(196, 160, 88, 0.44);
+  color: #f3ead8;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 202, 0.08);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background 140ms ease;
+}
+
+.rpg-btn:hover:not(:disabled) {
+  border-color: rgba(232, 196, 112, 0.88);
+  background: linear-gradient(180deg, rgba(84, 65, 40, 0.98) 0%, rgba(54, 41, 26, 0.98) 100%);
+}
+
+.rpg-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.rpg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rpg-btn-primary {
+  background: linear-gradient(180deg, #c7983e 0%, #8f6520 100%);
+  border: 1px solid #ecc66e;
+  color: #16110a;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.32), 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.rpg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.rpg-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -32px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.95);
+  }
+}
+
+.animate-float-up {
+  animation: floatUpFade 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes xpDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-28px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px);
+  }
+}
+
+.animate-xp-drop {
+  animation: xpDrop 1.7s ease-out forwards;
+}
+
+@keyframes tooltipIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tooltip-in {
+  animation: tooltipIn 130ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-up,
+  .animate-xp-drop,
+  .animate-tooltip-in {
+    animation: none;
+  }
+}
+
+/* Accessibility: Reduced motion class toggle */
+.reduced-motion .animate-float-up,
+.reduced-motion .animate-xp-drop,
+.reduced-motion .animate-tooltip-in {
+  animation: none;
+}
+
+.reduced-motion * {
+  transition-duration: 0.01ms !important;
+}
+
+/* Accessibility: High contrast UI surfaces */
+.high-contrast .rpg-panel {
+  background: #0c0907;
+  border: 2px solid #f5ca56;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9);
+}
+
+.high-contrast .rpg-panel-header {
+  background: #17120c;
+  border-bottom: 2px solid #d4a84f;
+}
+
+.high-contrast .rpg-panel-inset {
+  background: #080604;
+  border: 1.5px solid #c9a659;
+}
+
+.high-contrast .rpg-btn {
+  background: #241b12;
+  border: 1.5px solid #f0c869;
+  color: #fffaf0;
+}
+
+.high-contrast .rpg-btn-primary {
+  background: #f2c457;
+  border: 2px solid #fff6d9;
+  color: #0e0a05;
+}
+
+/* Accessibility: Color vision filters applied strictly via SVG feColorMatrix */
+.cb-deuteranopia {
+  filter: url(#cb-deuteranopia);
+}
+
+.cb-protanopia {
+  filter: url(#cb-protanopia);
+}
+
+.cb-tritanopia {
+  filter: url(#cb-tritanopia);
+}
